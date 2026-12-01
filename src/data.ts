@@ -4,6 +4,24 @@ export const AMAZON_URL =
 /** Canonical production origin (apex). */
 export const SITE_URL = "https://danielmpage.com";
 
+const frontCover = {
+  src: "/images/book-cover-front-640.webp",
+  srcSet: [240, 420, 640, 840, 1000]
+    .map((width) => `/images/book-cover-front-${width}.webp ${width}w`)
+    .join(", "),
+  width: 1000,
+  height: 1499,
+};
+
+const backCover = {
+  src: "/images/book-cover-back-600.webp",
+  srcSet: [240, 420, 600]
+    .map((width) => `/images/book-cover-back-${width}.webp ${width}w`)
+    .join(", "),
+  width: 600,
+  height: 900,
+};
+
 export const book = {
   title: "Deeper Life in the Spirit",
   subtitle: "A Journey into Intimacy with God through His Word",
@@ -16,9 +34,18 @@ export const book = {
   pages: 752,
   language: "English",
   price: "$24.95",
-  // Amazon listing product images (MAIN + BACK).
-  coverSrc: "https://m.media-amazon.com/images/I/71oaK84UvHL._SL1499_.jpg",
-  coverBackSrc: "https://m.media-amazon.com/images/I/61ecuhyHimL._SL1500_.jpg",
+  // Local WebP renditions of the Amazon listing's book covers.
+  coverSrc: frontCover.src,
+  coverSrcSet: frontCover.srcSet,
+  coverSizes:
+    "(max-width: 400px) and (max-height: 720px) min(44vw, 168px), " +
+    "(max-width: 560px) min(52vw, 200px), (max-width: 720px) min(58vw, 250px), " +
+    "(max-width: 1100px) min(38vw, 320px), 420px",
+  coverBackSrc: backCover.src,
+  coverBackSrcSet: backCover.srcSet,
+  galleryCoverSizes:
+    "(max-width: 560px) calc(50vw - 26px), (max-width: 720px) calc(46.5vw - 10px), min(45vw, 556px)",
+  buyCoverSizes: "(max-width: 720px) 170px, 240px",
   description: [
     "Moving from Genesis to Revelation, this 365-day devotional takes readers on a journey through the unfolding story of God's Word while highlighting the Holy Spirit's role in teaching, guiding, and transforming the heart.",
     "More than a collection of inspirational thoughts, Deeper Life in the Spirit invites readers to slow down, reflect deeply on Scripture, respond personally to God's truth, and grow in faith for the journey ahead. With clear biblical insight and practical application, this devotional is a faithful companion for anyone longing to know God more intimately, understand His Word more deeply, and walk more fully in the Holy Spirit.",
@@ -39,18 +66,14 @@ export const book = {
   ],
   gallery: [
     {
-      src: "https://m.media-amazon.com/images/I/71oaK84UvHL._SL1499_.jpg",
+      ...frontCover,
       alt: "Front cover of Deeper Life in the Spirit",
       label: "Front cover",
-      width: 1000,
-      height: 1499,
     },
     {
-      src: "https://m.media-amazon.com/images/I/61ecuhyHimL._SL1500_.jpg",
+      ...backCover,
       alt: "Back cover of Deeper Life in the Spirit with description and author bio",
       label: "Back cover",
-      width: 1000,
-      height: 1500,
     },
   ],
 };
