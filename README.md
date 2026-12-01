@@ -8,7 +8,7 @@ Primary CTA: [Amazon product page](https://www.amazon.com/Deeper-Life-Spirit-Jou
 
 - Vite + React + TypeScript
 - Framer Motion (subtle hero / scroll motion)
-- Cover art loaded from the Amazon product media CDN (also mirrored locally as `public/cover.jpg` for offline/dev)
+- Responsive WebP cover images served from `public/images/`
 
 ## Local development
 
@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` outputs a static site in `dist/`.
+`npm run build` prerenders the homepage and writes the static site to `dist/`.
 
 ## Deploy
 
@@ -39,6 +39,8 @@ npx vercel
 ```
 
 Or connect this GitHub repo in the Vercel dashboard (framework preset: Vite).
+
+Set `VITE_GA_MEASUREMENT_ID` in Production to enable GA4 page views and the `buy_on_amazon` event on the canonical domain.
 
 ### Cloudflare Pages
 
@@ -55,6 +57,6 @@ Or connect this GitHub repo in the Vercel dashboard (framework preset: Vite).
 | Field | Source |
 | --- | --- |
 | Title, description, ISBN, publisher, date, cover | Amazon ASIN `B0HP1MQR7B` |
-| Author pastoral bio | [Crestview Baptist Church staff page](https://crestviewcanton.com/about-staff/) |
+| Author pastoral bio | [Crestview Baptist Church staff page](https://crestviewcanton.com/our-staff) |
 
 Do not add invented endorsements or reviews.
