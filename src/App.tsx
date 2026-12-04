@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { AMAZON_URL, author, book } from "./data";
 import "./App.css";
@@ -5,16 +6,18 @@ import "./App.css";
 const reveal = { rest: { y: 12 }, settled: { y: 0 } };
 
 function AmazonButton({
+  href,
   className = "",
   label = "Buy on Amazon",
 }: {
+  href: string;
   className?: string;
   label?: string;
 }) {
   return (
     <a
       className={`cta ${className}`.trim()}
-      href={AMAZON_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       data-amazon-cta=""
@@ -35,6 +38,17 @@ function AmazonButton({
 }
 
 export default function App() {
+  const [amazonUrl, setAmazonUrl] = useState(AMAZON_URL);
+  useEffect(() => {
+    const incoming = new URLSearchParams(window.location.search);
+    const listing = new URL(AMAZON_URL);
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = incoming.get(key);
+      if (value?.trim()) listing.searchParams.set(key, value);
+    }
+    setAmazonUrl(listing.href);
+  }, []);
+
   const page = (
     <div className="page">
       <div className="atmosphere" aria-hidden="true">
@@ -49,7 +63,7 @@ export default function App() {
           <a className="wordmark" href="#top">
             Deeper Life in the Spirit
           </a>
-          <AmazonButton className="cta--compact" label="Get the book" />
+          <AmazonButton href={amazonUrl} className="cta--compact" label="Get the book" />
         </div>
       </header>
 
@@ -67,7 +81,7 @@ export default function App() {
               for readers longing to know God more intimately through His Word.
             </p>
             <div className="hero-actions">
-              <AmazonButton />
+              <AmazonButton href={amazonUrl} />
               <a className="text-link" href="#about">
                 About the book
               </a>
@@ -223,7 +237,7 @@ export default function App() {
               </div>
               <p className="source-note">
                 Author photo and biography from the{" "}
-                <a href={author.sourceUrl} target="_blank" rel="noopener noreferrer">
+                <a href={amazonUrl} target="_blank" rel="noopener noreferrer">
                   {author.sourceLabel}
                 </a>
                 . Read{" "}
@@ -265,7 +279,7 @@ export default function App() {
                   <dd>{book.language}</dd>
                 </div>
               </dl>
-              <AmazonButton label="Buy Deeper Life in the Spirit" />
+              <AmazonButton href={amazonUrl} label="Buy Deeper Life in the Spirit" />
             </div>
             <div className="buy-covers" aria-hidden="true">
               <img
@@ -310,7 +324,7 @@ export default function App() {
           </p>
           <p>
             Cover art, product photos, and listing details from the{" "}
-            <a href={AMAZON_URL} target="_blank" rel="noopener noreferrer">
+            <a href={amazonUrl} target="_blank" rel="noopener noreferrer">
               Amazon listing
             </a>
             .
